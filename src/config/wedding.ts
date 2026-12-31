@@ -145,7 +145,7 @@ export interface WeddingConfig {
   media: { musicSrc: string; couplePhotos: CouplePhoto[] };
   maps: { weddingUrl: string; haldiUrl: string };
   features: { scratchCard: boolean; familyList: boolean; venueMap: boolean };
-  meta: { title: string; shortTitle: string; description: string };
+  meta: { siteUrl: string; title: string; shortTitle: string; description: string };
 }
 
 const weddingAddress =
@@ -390,6 +390,8 @@ export const wedding: WeddingConfig = {
   },
 
   meta: {
+    // The public address of the site, used for link previews.
+    siteUrl: "https://anuja-ninaad-wedding.vercel.app",
     title: "Ninaad & Anuja | 14 March 2027",
     shortTitle: "Ninaad & Anuja",
     description:
