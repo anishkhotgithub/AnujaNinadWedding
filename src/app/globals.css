@@ -1,0 +1,530 @@
+@import "tailwindcss";
+
+@theme {
+  --color-silk: #6e1423;
+  --color-silk-deep: #3f0a14;
+  --color-vermilion: #b7352d;
+  --color-gold: #c8963e;
+  --color-gold-light: #e9c46a;
+  --color-gold-ink: #7a4e0e;
+  --color-turmeric: #e0a526;
+  --color-leaf: #1f4d36;
+  --color-ivory: #fbf5e6;
+  --color-ink: #2e1a14;
+  --color-sea: #0f5c63;
+
+  --font-display: var(--font-marcellus), "Times New Roman", serif;
+  --font-body: var(--font-alegreya), Georgia, serif;
+
+  --ease-lamp: cubic-bezier(0.22, 0.7, 0.24, 1);
+
+  --text-names: clamp(3rem, 1.75rem + 6vw, 7.5rem);
+  --text-heading: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+  --text-card: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-silk-deep);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+
+  /* Headings that receive focus from script, never from the Tab key. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Phones held sideways. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 32rem));
+
+/* ---------------------------------------------------------------------- */
+/* Layout helpers                                                          */
+/* ---------------------------------------------------------------------- */
+
+@utility shell {
+  width: 100%;
+  max-width: 73.75rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, env(safe-area-inset-left))
+    max(1.25rem, env(safe-area-inset-right));
+
+  @media (min-width: 48rem) {
+    padding-inline: max(1.875rem, env(safe-area-inset-left))
+      max(1.875rem, env(safe-area-inset-right));
+  }
+}
+
+@utility section-space {
+  padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Entrance gate                                                           */
+/* ---------------------------------------------------------------------- */
+
+html:is([data-gate="closed"], [data-gate="opening"]):has(#gate) {
+  overflow: hidden;
+}
+
+html[data-gate="open"] #gate {
+  display: none;
+}
+
+.gate-facade {
+  --pillar: 14px;
+  --gate-top: clamp(172px, 28svh, 320px);
+  --door-w: calc(100vw - 2 * var(--pillar));
+  display: grid;
+  grid-template-columns: 1fr var(--door-w) 1fr;
+  grid-template-rows: var(--gate-top) minmax(26rem, 1fr);
+  min-height: 100%;
+}
+
+@media (min-width: 40rem) {
+  .gate-facade {
+    --pillar: 44px;
+    --door-w: min(68vw, max(30rem, 60svh));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .gate-facade {
+    --pillar: 36px;
+    --gate-top: 96px;
+    --door-w: min(64vw, 34rem);
+    grid-template-rows: var(--gate-top) minmax(17rem, 1fr);
+  }
+}
+
+.gate-door {
+  transition: transform 1.35s cubic-bezier(0.5, 0.05, 0.25, 1) 0.4s;
+  backface-visibility: visible;
+}
+
+[data-phase="opening"] .gate-door-left {
+  transform: rotateY(98deg);
+}
+
+[data-phase="opening"] .gate-door-right {
+  transform: rotateY(-98deg);
+}
+
+.gate-facade {
+  transform-origin: 50% 68%;
+  transition:
+    transform 1.5s cubic-bezier(0.5, 0.05, 0.4, 1) 0.7s,
+    opacity 0.7s ease 1.45s;
+}
+
+[data-phase="opening"] .gate-facade {
+  transform: scale(1.7);
+  opacity: 0;
+}
+
+.gate-copy {
+  transition: opacity 0.4s ease 0.15s;
+}
+
+[data-phase="opening"] .gate-copy {
+  opacity: 0;
+}
+
+.gate-seal {
+  transition:
+    transform 0.6s var(--ease-lamp),
+    opacity 0.35s ease 0.5s;
+}
+
+[data-phase="opening"] .gate-seal {
+  transform: scale(1.14);
+  opacity: 0;
+}
+
+.gate-seal-glow {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-phase="opening"] .gate-seal-glow {
+  opacity: 1;
+}
+
+.gate-light {
+  opacity: 0;
+}
+
+[data-phase="opening"] .gate-light {
+  animation: gate-light 2.2s ease both;
+}
+
+@keyframes gate-light {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Two traditions: temple and shore move together, joined by a garland      */
+/* ---------------------------------------------------------------------- */
+
+.join-scene {
+  --apart: 0;
+  position: relative;
+  height: clamp(40rem, 178vw, 50rem);
+  overflow: clip;
+}
+
+.join-temple,
+.join-shore {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+}
+
+.join-temple {
+  top: 0;
+  transform: translate3d(0, calc(var(--apart) * -16%), 0);
+}
+
+.join-shore {
+  bottom: 0;
+  transform: translate3d(0, calc(var(--apart) * 16%), 0);
+}
+
+.join-portrait {
+  position: absolute;
+  left: 50%;
+  top: 27%;
+  height: 43%;
+  aspect-ratio: 320 / 430;
+  transform: translateX(-50%);
+}
+
+.join-garland {
+  position: absolute;
+  inset-inline: 0;
+  top: 66%;
+}
+
+.join-garland-left,
+.join-garland-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+}
+
+.join-garland-left {
+  left: 0;
+  transform: translate3d(calc(var(--apart) * -60%), 0, 0);
+}
+
+.join-garland-right {
+  right: 0;
+  transform: translate3d(calc(var(--apart) * 60%), 0, 0);
+}
+
+.join-knot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3.5rem;
+  opacity: calc(1 - var(--apart) * 1.6);
+  transform: translateX(-50%) scale(calc(1 - var(--apart) * 0.5));
+}
+
+@media (min-width: 48rem) {
+  .join-scene {
+    height: clamp(27rem, 46vw, 46rem);
+  }
+
+  .join-temple,
+  .join-shore {
+    inset-block: 0;
+    width: 50%;
+    height: 100%;
+  }
+
+  .join-temple {
+    inset-inline: 0 auto;
+    transform: translate3d(calc(var(--apart) * -22%), 0, 0);
+  }
+
+  .join-shore {
+    inset-inline: auto 0;
+    transform: translate3d(calc(var(--apart) * 22%), 0, 0);
+  }
+
+  .join-portrait {
+    top: 8%;
+    height: 78%;
+  }
+
+  .join-garland {
+    top: 74%;
+  }
+
+  .join-garland-left,
+  .join-garland-right {
+    width: 50%;
+  }
+
+  .join-knot {
+    top: 1.5vw;
+    width: clamp(4rem, 6vw, 6.5rem);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Artwork motion                                                          */
+/* ---------------------------------------------------------------------- */
+
+.kolam-draw path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: kolam-draw 3.4s var(--ease-lamp) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.28s);
+}
+
+.kolam-draw circle {
+  opacity: 0;
+  animation: fade-in 0.8s ease forwards;
+}
+
+html[data-gate="closed"] .kolam-draw :is(path, circle) {
+  animation-play-state: paused;
+}
+
+@keyframes kolam-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.thoranam {
+  width: calc(100% / 0.74);
+  transform: scale(0.74);
+  transform-origin: 0 0;
+}
+
+@media (min-width: 48rem) {
+  .thoranam {
+    width: 100%;
+    transform: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .thoranam {
+    width: calc(100% / 0.54);
+    transform: scale(0.54);
+  }
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 0.5s ease;
+}
+
+.flame-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(0.94, 1.07) skewX(1.5deg);
+  }
+  70% {
+    transform: scale(1.04, 0.95) skewX(-1.5deg);
+  }
+  100% {
+    transform: scale(0.97, 1.05);
+  }
+}
+
+.wave-drift {
+  animation: wave-drift 14s linear infinite;
+}
+
+.wave-drift-back {
+  animation: wave-drift 21s linear infinite reverse;
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(-160px);
+  }
+}
+
+.boat-rock {
+  transform-origin: 50% 90%;
+  animation: boat-rock 6s ease-in-out infinite alternate;
+}
+
+@keyframes boat-rock {
+  from {
+    transform: rotate(-1.6deg) translateY(0);
+  }
+  to {
+    transform: rotate(1.8deg) translateY(3px);
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -8%;
+  will-change: transform;
+  animation: petal-fall linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift), 112svh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+.burst-petal {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  animation: burst 1.5s var(--ease-lamp) both;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--bx), var(--by)) rotate(var(--spin)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reduced motion                                                          */
+/* ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kolam-draw path,
+  .kolam-draw circle {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .flame-flicker,
+  .wave-drift,
+  .wave-drift-back,
+  .boat-rock,
+  .petal,
+  .burst-petal,
+  [data-phase="opening"] .gate-light {
+    animation: none;
+  }
+
+  .join-scene {
+    --apart: 0 !important;
+  }
+
+  .gate-door,
+  .gate-seal,
+  .gate-facade {
+    transition: none;
+  }
+
+  [data-phase="opening"] .gate-door,
+  [data-phase="opening"] .gate-seal,
+  [data-phase="opening"] .gate-facade {
+    transform: none;
+    opacity: 1;
+  }
+
+  #gate {
+    transition: opacity 0.5s ease;
+  }
+
+  #gate[data-phase="opening"] {
+    opacity: 0;
+  }
+}
