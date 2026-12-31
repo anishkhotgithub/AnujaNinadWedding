@@ -50,6 +50,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: "#3f0a14",
+  // Light only: tells phones and browsers not to darken the page themselves.
+  colorScheme: "only light",
 };
 
 /**
