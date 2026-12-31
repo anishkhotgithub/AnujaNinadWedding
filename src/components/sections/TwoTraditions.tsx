@@ -89,7 +89,9 @@ export function TwoTraditions() {
           <p className="text-lead text-pretty">
             <span className="mb-1 block font-display text-card text-sea">{bride},</span> {brideLine}
           </p>
-          <p className="mt-2 text-ink/85 italic">{brideGrandparentLine}</p>
+          {brideGrandparentLine && (
+            <p className="mt-2 text-ink/85 italic">{brideGrandparentLine}</p>
+          )}
           {brideVillage && (
             <p className="mt-2">
               {traditions.villageLabel}: {brideVillage}

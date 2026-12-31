@@ -19,7 +19,7 @@ export async function GET(
   return new Response(buildIcs(wedding.events[id]), {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `inline; filename="ninad-anuja-${id}.ics"`,
+      "Content-Disposition": `inline; filename="ninaad-anuja-${id}.ics"`,
     },
   });
 }
