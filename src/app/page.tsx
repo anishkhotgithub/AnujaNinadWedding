@@ -6,7 +6,7 @@ import { Footer } from "@/components/sections/Footer";
 import { Gallery } from "@/components/sections/Gallery";
 import { Gate } from "@/components/sections/Gate";
 import { Hero } from "@/components/sections/Hero";
-import { ScratchReveal } from "@/components/sections/ScratchReveal";
+import { Muhurat } from "@/components/sections/Muhurat";
 import { TwoTraditions } from "@/components/sections/TwoTraditions";
 import { Venue } from "@/components/sections/Venue";
 import { MotionRoot } from "@/components/ui/MotionRoot";
@@ -40,7 +40,7 @@ export default function InvitationPage() {
         <main id="content" tabIndex={-1}>
           <Hero />
           <TwoTraditions />
-          <ScratchReveal />
+          <Muhurat />
           <Events />
           <Venue />
           <Blessings />

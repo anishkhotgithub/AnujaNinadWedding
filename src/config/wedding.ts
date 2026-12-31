@@ -87,7 +87,7 @@ export interface WeddingConfig {
       directionsButton: string;
     };
     traditions: { heading: string; text: string; villageLabel: string };
-    scratch: {
+    muhurat: {
       heading: string;
       hint: string;
       caption: string;
@@ -145,7 +145,7 @@ export interface WeddingConfig {
   contact: { whatsappNumber: string };
   media: { musicSrc: string; couplePhotos: CouplePhoto[] };
   maps: { weddingUrl: string };
-  features: { scratchCard: boolean; familyList: boolean; venueMap: boolean };
+  features: { revealCard: boolean; familyList: boolean; venueMap: boolean };
   meta: { siteUrl: string; title: string; shortTitle: string; description: string };
 }
 
@@ -171,7 +171,8 @@ export const wedding: WeddingConfig = {
     weddingUrl: "",
   },
   features: {
-    scratchCard: true,
+    // The gold cover and Reveal button over the muhurat time.
+    revealCard: true,
     familyList: false,
     // Set to true to show the Google map in "Find Your Way".
     venueMap: false,
@@ -188,7 +189,7 @@ export const wedding: WeddingConfig = {
     groomLine: "son of Mr. Santosh & Mrs. Shailashree Suvarna",
     brideLine: "daughter of Mr. Mahendra & Mrs. Manisha Patil",
     brideGrandparentLine: "",
-    groomVillage: "Mangalore",
+    groomVillage: "Udupi",
     brideVillage: "Alibaug",
   },
   date: {
@@ -255,9 +256,9 @@ export const wedding: WeddingConfig = {
       text: "From temple lamps to the Koli shore, two families bring their customs, their songs and their blessings together.",
       villageLabel: "Village",
     },
-    scratch: {
+    muhurat: {
       heading: "The Auspicious Hour",
-      hint: "Scratch the gold to reveal the muhurat",
+      hint: "Tap Reveal to see the muhurat",
       caption: "Wedding Muhurat",
       revealButton: "Reveal",
       revealedMessage: "Muhurat revealed: Sunday, 14 March 2027, 6:15 PM",

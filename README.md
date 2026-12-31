@@ -33,7 +33,7 @@ If you change a date or time, change it everywhere it appears in that file:
 
 - `date`: the words shown on the page, and `muhuratIso` for the countdown (keep the `+05:30`, which means Indian time)
 - `events`: the words shown on the wedding card, and `startUtc` / `endUtc` for calendar entries. These are in UTC, which is Indian time minus 5 hours 30 minutes. For example, 7:00 PM IST is `133000Z`
-- `copy.hero.dateLine`, `copy.scratch.revealedMessage` and `meta`
+- `copy.hero.dateLine`, `copy.muhurat.revealedMessage` and `meta`
 
 ## 3. Add the optional extras
 
@@ -81,9 +81,9 @@ maps: {
 
 Without `weddingUrl`, Directions opens the temple in Google Maps.
 
-### Family list and scratch card
+### Family list and muhurat cover
 
-Under `features`, set `familyList: true` to show "With Blessings From". Set `scratchCard: false` to show the muhurat without the gold foil.
+Under `features`, set `familyList: true` to show "With Blessings From". Set `revealCard: false` to show the muhurat without the gold cover.
 
 ## 4. Put it on GitHub
 

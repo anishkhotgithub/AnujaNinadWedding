@@ -1,22 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { PetalBurst } from "@/components/ui/Petals";
+import { GoldCover } from "./GoldCover";
 
-const ScratchFoil = dynamic(() => import("./ScratchFoil").then((module) => module.ScratchFoil), {
-  ssr: false,
-});
-
-interface ScratchCardProps {
+interface RevealCardProps {
   children: ReactNode;
   revealLabel: string;
   message: string;
 }
 
-/** The answer is ordinary page content. The foil is laid over it once scripts load. */
-export function ScratchCard({ children, revealLabel, message }: ScratchCardProps) {
+/** The answer is ordinary page content. The gold cover is laid over it once scripts load. */
+export function RevealCard({ children, revealLabel, message }: RevealCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -40,7 +36,7 @@ export function ScratchCard({ children, revealLabel, message }: ScratchCardProps
     <div ref={ref} className="text-center">
       <div className="relative">
         {children}
-        {near && <ScratchFoil revealed={revealed} onReveal={() => setRevealed(true)} />}
+        {near && <GoldCover revealed={revealed} onReveal={() => setRevealed(true)} />}
         {revealed && <PetalBurst />}
       </div>
       <div className="mt-5 min-h-12">

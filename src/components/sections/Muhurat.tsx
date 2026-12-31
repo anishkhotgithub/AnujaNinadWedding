@@ -5,11 +5,11 @@ import { TempleBorder } from "@/components/art/TempleBorder";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { wedding } from "@/config/wedding";
-import { ScratchCard } from "./ScratchCard";
+import { RevealCard } from "./RevealCard";
 
 const strands = ["h-40", "h-28", "h-20", "h-14"];
 
-function Muhurat() {
+function MuhuratTime() {
   const { date } = wedding;
   return (
     <div className="relative grid aspect-[320/420] w-full place-items-center">
@@ -22,14 +22,14 @@ function Muhurat() {
         <p className="my-2 font-display text-[clamp(3rem,15vw,4.25rem)] leading-none whitespace-nowrap text-silk">
           {date.muhuratTime}
         </p>
-        <p className="text-lg text-gold-ink italic">{wedding.copy.scratch.caption}</p>
+        <p className="text-lg text-gold-ink italic">{wedding.copy.muhurat.caption}</p>
       </div>
     </div>
   );
 }
 
-export function ScratchReveal() {
-  const { scratch } = wedding.copy;
+export function Muhurat() {
+  const { muhurat } = wedding.copy;
 
   return (
     <section
@@ -54,20 +54,20 @@ export function ScratchReveal() {
       <div className="shell section-space grid items-center gap-8 pt-28 md:grid-cols-[1fr_auto] md:gap-14 md:pt-20 lg:gap-24">
         <Reveal className="text-center md:text-left lg:pl-20">
           <SectionHeading id="muhurat-title" tone="dark">
-            {scratch.heading}
+            {muhurat.heading}
           </SectionHeading>
-          {wedding.features.scratchCard && (
-            <p className="mx-auto mt-4 max-w-md text-lead md:mx-0">{scratch.hint}</p>
+          {wedding.features.revealCard && (
+            <p className="mx-auto mt-4 max-w-md text-lead md:mx-0">{muhurat.hint}</p>
           )}
         </Reveal>
 
         <div className="mx-auto w-[min(72vw,20rem)] md:mr-6 lg:mr-20">
-          {wedding.features.scratchCard ? (
-            <ScratchCard revealLabel={scratch.revealButton} message={scratch.revealedMessage}>
-              <Muhurat />
-            </ScratchCard>
+          {wedding.features.revealCard ? (
+            <RevealCard revealLabel={muhurat.revealButton} message={muhurat.revealedMessage}>
+              <MuhuratTime />
+            </RevealCard>
           ) : (
-            <Muhurat />
+            <MuhuratTime />
           )}
         </div>
       </div>
