@@ -158,7 +158,7 @@ export const wedding: WeddingConfig = {
   },
   media: {
     // e.g. "/audio/nadaswaram.mp3" (put the file in public/audio)
-    musicSrc: "",
+    musicSrc: "/audio/invitation.mp3",
     // e.g. { src: "/images/one.jpg", alt: "Ninad and Anuja", width: 1600, height: 1067 }
     couplePhotos: [],
   },
