@@ -4,7 +4,7 @@ const CRLF = "\r\n";
 /** Fixed so that every build produces identical files. */
 const DTSTAMP = "20261231T000000Z";
 
-export const eventIds: readonly EventId[] = ["haldi", "wedding", "reception"];
+export const eventIds: readonly EventId[] = ["wedding"];
 
 export function isEventId(value: string): value is EventId {
   return eventIds.some((id) => id === value);
@@ -45,6 +45,11 @@ function foldLine(line: string): string {
   return parts.join(CRLF);
 }
 
+/** The event text, with what follows it. */
+function details(event: WeddingEvent): string {
+  return event.followedBy ? `${event.description} ${event.followedBy}.` : event.description;
+}
+
 export function buildIcs(event: WeddingEvent): string {
   const lines = [
     "BEGIN:VCALENDAR",
@@ -58,7 +63,7 @@ export function buildIcs(event: WeddingEvent): string {
     `DTSTART:${event.startUtc}`,
     `DTEND:${event.endUtc}`,
     `SUMMARY:${escapeText(event.calendarTitle)}`,
-    `DESCRIPTION:${escapeText(event.description)}`,
+    `DESCRIPTION:${escapeText(details(event))}`,
     `LOCATION:${escapeText(event.calendarLocation)}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -72,7 +77,7 @@ export function googleCalendarUrl(id: EventId): string {
     action: "TEMPLATE",
     text: event.calendarTitle,
     dates: `${event.startUtc}/${event.endUtc}`,
-    details: event.description,
+    details: details(event),
     location: event.calendarLocation,
     ctz: "Asia/Kolkata",
   });

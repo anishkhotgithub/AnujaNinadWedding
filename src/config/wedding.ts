@@ -4,7 +4,7 @@
  * matching feature stays hidden.
  */
 
-export type EventId = "haldi" | "wedding" | "reception";
+export type EventId = "wedding";
 
 export interface WeddingEvent {
   id: EventId;
@@ -14,6 +14,8 @@ export interface WeddingEvent {
   day: string;
   date: string;
   time: string;
+  /** What comes after, shown under the time. Leave empty to hide. */
+  followedBy: string;
   /** Short place name, shown in bold. */
   place: string;
   /** Rest of the address, shown under the place name. */
@@ -68,7 +70,6 @@ export interface WeddingConfig {
     mapEmbedUrl: string;
     mapTitle: string;
     fallbackDirectionsUrl: string;
-    directionsLabel: string;
     copyLabel: string;
     copiedLabel: string;
     copyFailedLabel: string;
@@ -143,7 +144,7 @@ export interface WeddingConfig {
   family: { bride: FamilyMember[]; groom: FamilyMember[] };
   contact: { whatsappNumber: string };
   media: { musicSrc: string; couplePhotos: CouplePhoto[] };
-  maps: { weddingUrl: string; haldiUrl: string };
+  maps: { weddingUrl: string };
   features: { scratchCard: boolean; familyList: boolean; venueMap: boolean };
   meta: { siteUrl: string; title: string; shortTitle: string; description: string };
 }
@@ -166,10 +167,8 @@ export const wedding: WeddingConfig = {
     couplePhotos: [],
   },
   maps: {
-    // Exact Google Maps share links. If weddingUrl is empty, a search link is used.
-    // If haldiUrl is empty, the Haldi card shows no Directions button.
+    // Exact Google Maps share link. If weddingUrl is empty, a search link is used.
     weddingUrl: "",
-    haldiUrl: "",
   },
   features: {
     scratchCard: true,
@@ -210,29 +209,12 @@ export const wedding: WeddingConfig = {
       "Google Map showing Shri Valmikeshwar Temple in Naigaon Koliwada. The wedding ground is opposite the temple.",
     fallbackDirectionsUrl:
       "https://www.google.com/maps/search/?api=1&query=Valmikeshwar%20Mandir%2C%20Naigaon%20West&query_place_id=ChIJo3TV7kSu5zsR3RZRSIDIU68",
-    directionsLabel: "Get Directions",
     copyLabel: "Copy Address",
     copiedLabel: "Copied",
     copyFailedLabel: "Press and hold the address to copy it",
     mapLoadingNote: "The map shows the temple. The ground is opposite it.",
   },
   events: {
-    haldi: {
-      id: "haldi",
-      name: "Haldi",
-      calendarTitle: "Haldi: Ninaad & Anuja",
-      day: "Saturday",
-      date: "13 March 2027",
-      time: "7:00 PM to 10:00 PM",
-      place: "Patil Niwas",
-      address:
-        "Near Ice Factory, Naigaon Koliwada, Naigaon West, Taluka Vasai, District Palghar",
-      calendarLocation:
-        "Patil Niwas, near Ice Factory, Naigaon Koliwada, Naigaon West, Taluka Vasai, District Palghar",
-      description: "An evening of dance, music and laughter.",
-      startUtc: "20270313T133000Z",
-      endUtc: "20270313T163000Z",
-    },
     wedding: {
       id: "wedding",
       name: "Wedding",
@@ -240,26 +222,13 @@ export const wedding: WeddingConfig = {
       day: "Sunday",
       date: "14 March 2027",
       time: "Muhurat 6:15 PM",
+      followedBy: "Followed by Reception",
       place: "Ground opposite Shri Valmikeshwar Temple",
       address: "Naigaon Koliwada, Naigaon West, Vasai 401207",
       calendarLocation: weddingAddress,
       description: "Join us as Ninaad and Anuja begin their life together.",
       startUtc: "20270314T124500Z",
       endUtc: "20270314T133000Z",
-    },
-    reception: {
-      id: "reception",
-      name: "Reception",
-      calendarTitle: "Reception: Ninaad & Anuja",
-      day: "Sunday",
-      date: "14 March 2027",
-      time: "7:00 PM to 11:00 PM",
-      place: "Same ground as the wedding",
-      address: "Opposite Shri Valmikeshwar Temple, Naigaon Koliwada",
-      calendarLocation: weddingAddress,
-      description: "Stay for an evening of blessings, good food and good company.",
-      startUtc: "20270314T133000Z",
-      endUtc: "20270314T173000Z",
     },
   },
 

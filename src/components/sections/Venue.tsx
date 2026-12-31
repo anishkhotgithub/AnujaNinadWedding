@@ -1,12 +1,10 @@
-import { MapPin, Navigation, TrainFront } from "lucide-react";
+import { MapPin, TrainFront } from "lucide-react";
 import { FishingNet } from "@/components/art/FishingNet";
 import { Gopuram } from "@/components/art/Gopuram";
 import { TempleBorder } from "@/components/art/TempleBorder";
-import { ExternalButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { wedding } from "@/config/wedding";
-import { weddingDirectionsUrl } from "@/lib/maps";
 import { CopyAddress } from "./CopyAddress";
 import { VenueMap } from "./VenueMap";
 
@@ -44,10 +42,6 @@ export function Venue() {
             {venue.travelNote}
           </p>
           <div className="mt-8 flex flex-col gap-3 xs:flex-row md:flex-col lg:flex-row">
-            <ExternalButton href={weddingDirectionsUrl()} variant="brass">
-              <Navigation className="size-5 shrink-0" aria-hidden="true" />
-              {venue.directionsLabel}
-            </ExternalButton>
             <CopyAddress
               address={venue.fullAddress}
               label={venue.copyLabel}
