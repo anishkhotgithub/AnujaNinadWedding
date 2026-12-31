@@ -50,7 +50,8 @@ function Portrait() {
 
 export function TwoTraditions() {
   const { traditions } = wedding.copy;
-  const { groom, bride, groomLine, brideLine, brideGrandparentLine } = wedding.couple;
+  const { groom, bride, groomLine, brideLine, brideGrandparentLine, groomVillage, brideVillage } =
+    wedding.couple;
 
   return (
     <section aria-labelledby="traditions-title" className="relative overflow-clip bg-ivory">
@@ -78,12 +79,22 @@ export function TwoTraditions() {
           <p className="text-lead text-pretty">
             <span className="mb-1 block font-display text-card text-silk">{groom},</span> {groomLine}
           </p>
+          {groomVillage && (
+            <p className="mt-2">
+              {traditions.villageLabel}: {groomVillage}
+            </p>
+          )}
         </Reveal>
         <Reveal className="md:pl-12" delay={0.12}>
           <p className="text-lead text-pretty">
             <span className="mb-1 block font-display text-card text-sea">{bride},</span> {brideLine}
           </p>
           <p className="mt-2 text-ink/85 italic">{brideGrandparentLine}</p>
+          {brideVillage && (
+            <p className="mt-2">
+              {traditions.villageLabel}: {brideVillage}
+            </p>
+          )}
         </Reveal>
       </div>
     </section>

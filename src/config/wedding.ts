@@ -47,6 +47,9 @@ export interface WeddingConfig {
     groomLine: string;
     brideLine: string;
     brideGrandparentLine: string;
+    /** Family village, shown under each name. Leave empty to hide. */
+    groomVillage: string;
+    brideVillage: string;
   };
   date: {
     long: string;
@@ -82,7 +85,7 @@ export interface WeddingConfig {
       eventsButton: string;
       directionsButton: string;
     };
-    traditions: { heading: string; text: string };
+    traditions: { heading: string; text: string; villageLabel: string };
     scratch: {
       heading: string;
       hint: string;
@@ -141,7 +144,7 @@ export interface WeddingConfig {
   contact: { whatsappNumber: string };
   media: { musicSrc: string; couplePhotos: CouplePhoto[] };
   maps: { weddingUrl: string; haldiUrl: string };
-  features: { scratchCard: boolean; familyList: boolean };
+  features: { scratchCard: boolean; familyList: boolean; venueMap: boolean };
   meta: { title: string; shortTitle: string; description: string };
 }
 
@@ -159,7 +162,7 @@ export const wedding: WeddingConfig = {
   media: {
     // e.g. "/audio/nadaswaram.mp3" (put the file in public/audio)
     musicSrc: "/audio/invitation.mp3",
-    // e.g. { src: "/images/one.jpg", alt: "Ninad and Anuja", width: 1600, height: 1067 }
+    // e.g. { src: "/images/one.jpg", alt: "Ninaad and Anuja", width: 1600, height: 1067 }
     couplePhotos: [],
   },
   maps: {
@@ -171,19 +174,23 @@ export const wedding: WeddingConfig = {
   features: {
     scratchCard: true,
     familyList: false,
+    // Set to true to show the Google map in "Find Your Way".
+    venueMap: false,
   },
 
   /* ------------------------------------------------------------------ */
   /* The couple, the date and the venue                                  */
   /* ------------------------------------------------------------------ */
   couple: {
-    groom: "Ninad",
+    groom: "Ninaad",
     bride: "Anuja",
-    names: "Ninad & Anuja",
+    names: "Ninaad & Anuja",
     monogram: "N & A",
-    groomLine: "son of Mr. Santosh & Mrs. Shailashri Suvarna, Dahisar",
+    groomLine: "son of Mr. Santosh & Mrs. Shailashree Suvarna, Dahisar",
     brideLine: "daughter of Mr. Mahendra & Mrs. Manisha Patil, Naigaon Koliwada",
     brideGrandparentLine: "Granddaughter of the late Mrs. Parvati Rohidas Patil",
+    groomVillage: "Mangalore",
+    brideVillage: "Alibaug",
   },
   date: {
     long: "Sunday, 14 March 2027",
@@ -213,7 +220,7 @@ export const wedding: WeddingConfig = {
     haldi: {
       id: "haldi",
       name: "Haldi",
-      calendarTitle: "Haldi: Ninad & Anuja",
+      calendarTitle: "Haldi: Ninaad & Anuja",
       day: "Saturday",
       date: "13 March 2027",
       time: "7:00 PM to 10:00 PM",
@@ -229,21 +236,21 @@ export const wedding: WeddingConfig = {
     wedding: {
       id: "wedding",
       name: "Wedding",
-      calendarTitle: "Wedding: Ninad & Anuja",
+      calendarTitle: "Wedding: Ninaad & Anuja",
       day: "Sunday",
       date: "14 March 2027",
       time: "Muhurat 6:15 PM",
       place: "Ground opposite Shri Valmikeshwar Temple",
       address: "Naigaon Koliwada, Naigaon West, Vasai 401207",
       calendarLocation: weddingAddress,
-      description: "Join us as Ninad and Anuja begin their life together.",
+      description: "Join us as Ninaad and Anuja begin their life together.",
       startUtc: "20270314T124500Z",
       endUtc: "20270314T133000Z",
     },
     reception: {
       id: "reception",
       name: "Reception",
-      calendarTitle: "Reception: Ninad & Anuja",
+      calendarTitle: "Reception: Ninaad & Anuja",
       day: "Sunday",
       date: "14 March 2027",
       time: "7:00 PM to 11:00 PM",
@@ -277,6 +284,7 @@ export const wedding: WeddingConfig = {
     traditions: {
       heading: "Two Traditions. One Celebration.",
       text: "From temple lamps to the Koli shore, two families bring their customs, their songs and their blessings together.",
+      villageLabel: "Village",
     },
     scratch: {
       heading: "The Auspicious Hour",
@@ -327,10 +335,10 @@ export const wedding: WeddingConfig = {
         guests: "Please enter a number from 1 to 10.",
         blessing: "Please keep your blessing within 300 characters.",
       },
-      messageIntro: "RSVP for the wedding of Ninad & Anuja",
+      messageIntro: "RSVP for the wedding of Ninaad & Anuja",
     },
     gallery: {
-      heading: "Ninad & Anuja, in Pictures",
+      heading: "Ninaad & Anuja, in Pictures",
       open: "Open photo",
       close: "Close photo",
       previous: "Previous photo",
@@ -382,9 +390,9 @@ export const wedding: WeddingConfig = {
   },
 
   meta: {
-    title: "Ninad & Anuja | 14 March 2027",
-    shortTitle: "Ninad & Anuja",
+    title: "Ninaad & Anuja | 14 March 2027",
+    shortTitle: "Ninaad & Anuja",
     description:
-      "Together with their families, Ninad and Anuja invite you to their wedding on Sunday, 14 March 2027 at Naigaon, Vasai.",
+      "Together with their families, Ninaad and Anuja invite you to their wedding on Sunday, 14 March 2027 at Naigaon, Vasai.",
   },
 };

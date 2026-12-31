@@ -49,7 +49,7 @@ export function buildIcs(event: WeddingEvent): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Ninad and Anuja//Wedding Invitation//EN",
+    "PRODID:-//Ninaad and Anuja//Wedding Invitation//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

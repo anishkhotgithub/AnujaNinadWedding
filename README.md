@@ -1,4 +1,4 @@
-# Ninad & Anuja: wedding invitation
+# Ninaad & Anuja: wedding invitation
 
 A single-page invitation website built with Next.js. It needs no database, no paid services and no environment variables.
 
@@ -65,7 +65,7 @@ It starts when a guest taps **Open Invitation**, and a play/pause button appears
 
 ```ts
 couplePhotos: [
-  { src: "/images/one.jpg", alt: "Ninad and Anuja by the sea", width: 1600, height: 1067 },
+  { src: "/images/one.jpg", alt: "Ninaad and Anuja by the sea", width: 1600, height: 1067 },
 ],
 ```
 

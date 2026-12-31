@@ -12,6 +12,7 @@ import { VenueMap } from "./VenueMap";
 
 export function Venue() {
   const { venue } = wedding;
+  const showMap = wedding.features.venueMap;
 
   return (
     <section
@@ -21,7 +22,13 @@ export function Venue() {
       <TempleBorder fill="#fbf5e6" />
       <FishingNet className="absolute inset-0 -z-10 text-gold-light opacity-[0.07]" />
 
-      <div className="shell section-space grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+      <div
+        className={
+          showMap
+            ? "shell section-space grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20"
+            : "shell section-space flex flex-col items-center"
+        }
+      >
         <Reveal>
           <SectionHeading id="venue-title" tone="dark">
             {venue.heading}
@@ -50,26 +57,28 @@ export function Venue() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="border-2 border-gold bg-silk-deep p-2.5 outline-1 outline-offset-6 outline-gold/60">
-            <div className="relative h-80 overflow-clip border border-gold/70 sm:h-96 lg:h-[29rem]">
-              {/* Seen while the map loads, or if it cannot. */}
-              <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
-                <Gopuram tone="outline" className="h-36" />
-                <p className="max-w-64">{venue.mapLoadingNote}</p>
+        {showMap && (
+          <Reveal delay={0.1}>
+            <div className="border-2 border-gold bg-silk-deep p-2.5 outline-1 outline-offset-6 outline-gold/60">
+              <div className="relative h-80 overflow-clip border border-gold/70 sm:h-96 lg:h-[29rem]">
+                {/* Seen while the map loads, or if it cannot. */}
+                <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
+                  <Gopuram tone="outline" className="h-36" />
+                  <p className="max-w-64">{venue.mapLoadingNote}</p>
+                </div>
+                <VenueMap src={venue.mapEmbedUrl} title={venue.mapTitle} />
+                <noscript>
+                  <iframe
+                    src={venue.mapEmbedUrl}
+                    title={venue.mapTitle}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </noscript>
               </div>
-              <VenueMap src={venue.mapEmbedUrl} title={venue.mapTitle} />
-              <noscript>
-                <iframe
-                  src={venue.mapEmbedUrl}
-                  title={venue.mapTitle}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full border-0"
-                />
-              </noscript>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
       </div>
     </section>
   );
